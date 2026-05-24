@@ -1,0 +1,21 @@
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: telecom_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: plancom_data
+      MYSQL_USER: dataeng
+      MYSQL_PASSWORD: dataeng123
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "dataeng", "-pdataeng123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: --default-authentication-plugin=mysql_native_password
+
